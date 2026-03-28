@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var nameerr=false
+            var emailerr=false
+
+         $("#submit").click(function (e) {
+//                     e.preventDefault();
+
+                const nameValid = name();
+                const emailValid = email();
+                const addvalid=address();
+                const dobvalid=dob();
+                console.log(name());
+                console.log(email());
+                if(nameValid && emailValid && addvalid && dobvalid){
+                    return true;
+                }
+                else{
+                    return false;
+                }
+        function name() {
+            const name = $("#name").val()
+            if(name===""){
+                $("#namer").html("Enter Name!")
+//                nameerr=true;
+                return false;
+
+            }
+            if(name.length<3){
+                $("#namer").html("3 or more characters!!!!!!!");
+//                nameerr=true;
+                return false;
+            }
+            else{
+                $("#namer").html("");
+                return true;
+            }
+            return nameerr
+        }
+//        name();
+        function email() {
+            const email = $("#email").val()
+            const regex = /^([_\-\.0-9a-zA-Z]+)@([_\-\.0-9a-zA-Z]+)\.([a-zA-Z]){2,7}$/;
+            if(email===""){
+                $("#emailr").html("Enter email!")
+//                emailerr=true;
+                return false;
+            }
+            else if(!regex.test(email)){
+                $("#emailr").html("Enter in email pattern");
+//                emailerr=true;
+                return false;
+            }
+            else{
+//                emailerr=false;
+                $("#emailr").html("");
+                return true;
+            }
+            return emailerr
+        }
+
+        function address() {
+            const address=$("#address").val()
+            if(address===""){
+                $("#addressr").html("Enter address!")
+                return false;
+            }
+
+            else{
+                $("#addressr").html("")
+                return true;
+            }
+        }
+        function dob() {
+//            $("#dob").datepicker()
+            const dob=$("#dob").val();
+            console.log(dob);
+            if(dob===""){
+                $("#dobr").html("Select your DOB!!!");
+                return false;
+            }
+            else{
+                $("#dobr").html("");
+                return true;
+            }
+        }
+        
+        function age() {
+            const dob=$("dob").val();
+//            console.log(dob.slice(0,))
+        }
+
+           })
+        })
+    </script>
+</head>
+<body>
+    <form style="align-self: center; margin-left: 550px;margin-top: 100px">
+        <table>
+            <tr>
+                <td><label>Name:</label></td>
+                <td><input type="text" id="name" name="name"/></td>
+            </tr>
+            <tr><td></td><td id="namer" style="color: red"></td></tr>
+            <tr>
+                <td><label>Email:</label></td>
+                <td><input type="email" id="email" name="email"></td>
+            </tr>
+            </tr>
+            <tr><td></td><td id="emailr" style="color: red"></td></tr>
+            <tr>
+            <tr>
+                <td><label>Address:</label></td>
+                <td><textarea id="address" name="address"></textarea></td>
+                <tr><td></td><td id="addressr" style="color: red"></td></tr>
+            </tr>
+            <tr>
+                <td><label>DOB:</label></td>
+                <td><input type="date" id="dob" name="dob"></td>
+                <tr><td></td><td id="dobr" style="color: red"></td></tr>
+            </tr>
+            <tr>
+                <td><label>Age:</label></td>
+                <td><input type="number" id="age" name="age"></td>
+            </tr>
+            <tr>
+                <td><label>Password:</label></td>
+                <td><input type="password" id="pass" name="pass"></td>
+            </tr>
+            <tr>
+                <td><label>Confirm Password:</label></td>
+                <td><input type="password" id="cpass" name="cpass"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="submit" value="submit" id="submit"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
